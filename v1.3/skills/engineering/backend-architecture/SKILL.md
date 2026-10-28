@@ -62,12 +62,14 @@ Structure Before Code HARD GATE:
 
 - A feature crossing layers (route → controller → service → model) gets separate files
   per layer from the first commit.
-- One controller per resource, max ~7 public actions. An API surface of N resources is
-  N controllers — never one `<Product>ApiController` holding every endpoint.
+- One controller per resource. An API surface of N resources is N controllers — never
+  one `<Product>ApiController` holding every endpoint. How many actions it has does not
+  decide this; what they are actions *on* does.
 - Never place an entire product under one namespace or `<Product>Module` class; split
   by bounded context (Billing, Media, Publishing, Analytics, …).
-- File-size ceiling: ~500 lines / ~15 public methods. A file at the ceiling must be
-  split before any new feature lands in it.
+- No line limit. Split a file when its public methods fall into groups that share no
+  services or models — that is two files wearing one name. Length only tells you to
+  look; a long file doing one job is fine.
 - When fixing existing backend code, fix it in place. Do not create a parallel
   service/controller that wraps the broken one; if the file is too large to edit
   safely, stop and propose a split plan.
@@ -218,7 +220,8 @@ framework-agnostic architecture rules above remain the source of truth.
 - List endpoints are bounded, filtered safely, and shaped through public response contracts.
 - Critical behavior is covered by tests or the validation gap is stated.
 - New code respects Structure at Creation: files per layer, one controller per
-  resource, no whole-product namespace, no file over the size ceiling.
+  resource, no whole-product namespace, and no file holding two jobs that share no
+  services or models.
 
 ## Output Format
 

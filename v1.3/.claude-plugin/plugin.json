@@ -1,7 +1,7 @@
 {
   "name": "fullstack-skills",
-  "version": "1.3.0",
-  "description": "Principal-level fullstack engineering skill pack: 27 skills across 5 buckets (engineering, lifecycle, communication, project, meta) governed by a shared Workflow Discipline contract (RULES.md/AGENTS.md).",
+  "version": "1.3.2",
+  "description": "Principal-level fullstack engineering skill pack: 35 skills across 6 buckets (engineering, lifecycle, communication, project, meta, design) governed by a shared Workflow Discipline contract (RULES.md/AGENTS.md).",
   "author": {
     "name": "korwlik23"
   },
@@ -18,6 +18,7 @@
     "./skills/engineering/remove-color-transition",
     "./skills/engineering/remove-shadow-utilities",
     "./skills/engineering/scrutinize",
+    "./skills/engineering/security-audit",
     "./skills/engineering/security-hardening",
     "./skills/engineering/shadcn-reinstall",
     "./skills/engineering/testing-qa",
@@ -32,6 +33,13 @@
     "./skills/communication/project-job-description",
     "./skills/project/project-sitemap",
     "./skills/project/senior-fullstack-audit",
-    "./skills/meta/skill-benchmark"
+    "./skills/meta/skill-benchmark",
+    "./skills/design/ui-ux-pro-max",
+    "./skills/design/ui-styling",
+    "./skills/design/design-system",
+    "./skills/design/design",
+    "./skills/design/brand",
+    "./skills/design/banner-design",
+    "./skills/design/slides"
   ]
 }

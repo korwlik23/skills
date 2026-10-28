@@ -1,0 +1,13 @@
+{
+  "name": "korwlik-skills",
+  "owner": {
+    "name": "korwlik23"
+  },
+  "plugins": [
+    {
+      "name": "fullstack-skills",
+      "source": "./",
+      "description": "v1.3 skill pack: 35 skills across 6 buckets (engineering, lifecycle, communication, project, meta, design) governed by RULES.md/AGENTS.md."
+    }
+  ]
+}

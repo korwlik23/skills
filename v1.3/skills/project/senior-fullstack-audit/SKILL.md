@@ -85,8 +85,9 @@ Review high-risk files and flows in this priority order:
 
 > The per-layer checks below are a triage summary. For depth, apply the owning skill's
 > criteria rather than treating these as the full standard: `code-review-refactor`
-> (quality/correctness), `security-hardening` (OWASP), `database-performance`,
-> `frontend-ux-engineering`, `backend-architecture`, `testing-qa`, `deployment-devops`.
+> (quality/correctness), `security-audit` (finding vulnerabilities), `security-hardening`
+> (OWASP hardening), `database-performance`, `frontend-ux-engineering`,
+> `backend-architecture`, `testing-qa`, `deployment-devops`.
 > Those skills are the source of truth; this skill aggregates and prioritizes findings.
 
 #### Architecture Review

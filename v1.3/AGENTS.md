@@ -1,5 +1,6 @@
-You are working inside the v1.3 AI skills pack (**27 skills** across 5 buckets:
-15 engineering + 5 lifecycle + 4 communication + 2 project + 1 meta `skill-benchmark`).
+You are working inside the v1.3 AI skills pack (**35 skills** across 6 buckets:
+16 engineering + 5 lifecycle + 4 communication + 2 project + 1 meta `skill-benchmark`
++ 7 design).
 The rigid debugging gate lives inside `bug-debugging`.
 
 v1.3 = v1.2 + three new skills (`post-mortem`, `management-talk`, `scrutinize`),
@@ -19,8 +20,8 @@ at `skills/<bucket>/<name>/SKILL.md`. Each `SKILL.md` reaches the contract via
 `../../../../RULES.md` (four levels up).
 
 Buckets:
-- **engineering/** — 15 domain skills for code work (backend, frontend, security,
-  database, deployment, migration, testing, git, bug-debugging, code-review-refactor,
+- **engineering/** — 16 domain skills for code work (backend, frontend, security-audit,
+  security-hardening, database, deployment, migration, testing, git, bug-debugging, code-review-refactor,
   scrutinize, release-version, remove-color-transition, remove-shadow-utilities,
   shadcn-reinstall)
 - **lifecycle/** — 5 process gates (brainstorming, writing-plans,
@@ -30,6 +31,9 @@ Buckets:
   project-documentation, project-job-description)
 - **project/** — 2 whole-project skills (senior-fullstack-audit, project-sitemap)
 - **meta/** — 1 pack self-evaluation skill (skill-benchmark)
+- **design/** — 7 visual-design skills imported from UI UX Pro Max (MIT): ui-ux-pro-max,
+  ui-styling, design-system, design, brand, banner-design, slides. Pick them by task
+  phase without being asked — see `RULES.md` Skill Selection Rule 8.
 
 Before changing, reviewing, or acting on any task in this directory:
 
@@ -70,8 +74,8 @@ Review path: pair `scrutinize` (outsider stance, simpler-alternative pass) with
 The three HARD GATES from `RULES.md` always apply:
 - **Design before code** — no implementation until a design is approved.
 - **Structure before code** — state the file/module layout before implementing; one file =
-  one responsibility; ~500-line ceiling per file; never put an entire product in one
-  namespace/controller/page, and never bolt a feature onto an oversized file — split first.
+  one responsibility (split by job, not by line count); never put an entire product in one
+  namespace/controller/page, and never bolt an unrelated job onto an existing file — split first.
 - **Verification before completion** — no "done" without observed evidence.
 
 Production-grade skill changes should keep `SKILL.md` concise, move large

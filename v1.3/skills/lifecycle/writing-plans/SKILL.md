@@ -41,8 +41,9 @@ execute correctly.
 5. Apply **YAGNI** and **DRY** — no task builds something the design didn't ask for; no
    task duplicates logic another task introduces.
 5b. Apply **Structure Before Code** (`RULES.md` HARD GATE) — every task's file paths
-   must map to the design's file/module layout. No task may push a file past the
-   ceiling (~500 lines / ~15 public methods); if it would, insert a split task first.
+   must map to the design's file/module layout. No task may add a second unrelated job
+   to a file: if a task would put work there that shares no services or models with
+   what is already in it, insert a split task first.
 6. **Plan self-review** — re-read with fresh eyes: any vague step, missing file path,
    unverifiable task, or hidden multi-step task? Fix inline.
 7. Save the plan to `docs/specs/YYYY-MM-DD-<topic>-plan.md` (or the project's location)
@@ -67,8 +68,8 @@ execute correctly.
 - No task exceeds the small (2–5 min) size; larger work was split.
 - Task order respects dependencies; the build stays green between tasks.
 - The plan traces back to the approved design with no scope additions.
-- Task file paths match the design's file/module layout; no task grows a file past the
-  size ceiling without a preceding split task.
+- Task file paths match the design's file/module layout; no task adds a second
+  unrelated job to a file without a preceding split task.
 - The plan was self-reviewed and saved.
 
 ## Output Format

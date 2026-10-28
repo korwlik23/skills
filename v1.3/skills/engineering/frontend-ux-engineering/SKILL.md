@@ -25,6 +25,8 @@ Use this skill for UI redesign, frontend bugs, layout issues, design system clea
 - Use `remove-shadow-utilities` instead of this general skill when the task is specifically to remove shadows, Tailwind shadow utilities, `box-shadow`, `text-shadow`, or `drop-shadow` while preserving rings and focus indicators.
 - Use `shadcn-reinstall` instead of this general skill when the task involves resetting, wiping, reinstalling, or regenerating shadcn/ui files.
 - Combine this skill with those specialized skills when the change affects shared UI, accessibility, responsive behavior, design-system consistency, or needs browser verification.
+- Use `ui-ux-pro-max` (design bucket) before this skill when the task needs a visual decision — a new page or product, a redesign, or choosing style, palette, typography, or motion. This skill then owns implementation, UI states, and verification.
+- Add `ui-styling` when implementing with shadcn/ui + Tailwind, and `design-system` when the change defines or reworks tokens shared across screens.
 
 ## Core Principles
 

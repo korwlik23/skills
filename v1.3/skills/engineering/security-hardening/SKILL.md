@@ -1,12 +1,13 @@
 ---
 name: security-hardening
 description: >
-  Use this skill for security review, vulnerability assessment, hardening,
-  penetration testing, and production safety. Triggers on requests about
-  authentication, authorization, OWASP Top 10, secrets management, CORS,
-  CSRF, XSS, SQL injection, file upload security, rate limiting, security
-  headers, or any request mentioning security, vulnerability, or exploit.
-  Covers Laravel, Next.js, Node.js, and Svelte.
+  Use this skill to make code secure: hardening, secure configuration, and
+  production safety. Triggers on requests to harden or secure something, or about
+  OWASP Top 10 coverage, secrets management, CORS, CSRF, XSS, SQL injection
+  prevention, file upload security, rate limiting, security headers, cookies, or
+  framework security settings. Covers Laravel, Next.js, Node.js, and Svelte.
+  To find vulnerabilities in existing code, or to judge whether something is
+  exploitable, use security-audit instead.
 ---
 
 # Security Hardening Skill
@@ -19,6 +20,13 @@ Use this skill for security review, vulnerability fixing, hardening, penetration
 - If shared rules are unavailable, default to least privilege, do not expose secrets, avoid production changes without explicit confirmation, and report only evidence-backed security findings.
 - Use this skill for security depth; do not let it override user instructions, repository guidance, or legal/authorization boundaries.
 - Keep responses proportional. Use the output format for security reviews; use a concise summary for small hardening patches.
+
+## This skill or security-audit?
+
+This skill says what secure code looks like and how to get there. To find where existing
+code breaks a trust boundary — an audit, an exploitability question, or a review of
+AI-generated code — use `security-audit`, which carries the hunting method, the evidence
+gate, and the severity anchors. A finding from there is fixed with the patterns here.
 
 ## Core Principles
 
@@ -232,8 +240,10 @@ Significant risk, fix before next release.
 ## Medium Risk Issues 🟡
 Should be addressed in upcoming sprints.
 
-## Low Risk Issues 🟢
-Best practice improvements.
+## Hardening Notes 🟢
+Best practice improvements. These are not vulnerabilities and carry no severity: a
+missing control is a finding only when a reachable boundary failure is demonstrated
+(see `security-audit`).
 
 ## Security Configuration
 Headers, cookies, CORS, rate limiting status.

@@ -12,8 +12,18 @@ You operate at a level above senior — you don't just write code, you make arch
 > **5-bucket directory structure** (engineering / lifecycle / communication /
 > project / meta), and slimming of `bug-debugging` and `code-review-refactor`
 > by moving framework-specific and long reference material into per-skill
-> `references/` files. Total: **27 skills** (15 engineering + 5 lifecycle +
-> 4 communication + 2 project + 1 meta).
+> `references/` files. Total: **35 skills** (16 engineering + 5 lifecycle +
+> 4 communication + 2 project + 1 meta + 7 design).
+>
+> The **design/** bucket (`ui-ux-pro-max`, `ui-styling`, `design-system`, `design`,
+> `brand`, `banner-design`, `slides`) is imported from UI UX Pro Max by Next Level
+> Builder (MIT — github.com/nextlevelbuilder/ui-ux-pro-max-skill, commit `28b3b8d`),
+> with a v1.3 Pack Contract block added to each `SKILL.md`. Its license is kept at
+> `skills/design/LICENSE`.
+>
+> `security-audit` (engineering) is adapted from Cloudflare's security-audit skill (MIT —
+> github.com/cloudflare/security-audit-skill) for single-agent use; its license and the
+> list of adaptations are at `skills/engineering/security-audit/LICENSE`.
 >
 > The new skills and the mantra / simpler-alternative / bucketing patterns are
 > adapted from the 9arm-skills pack. v1.2's domain knowledge and Workflow Discipline
@@ -105,22 +115,24 @@ and views the same way — structure that is not enumerated will collapse into o
 
 Structural rules (apply during generation, not just review):
 
-1. **One file = one responsibility.** One controller per resource (max ~7 public
-   actions); one service per domain concern; one view per screen.
+1. **One file = one responsibility.** One controller per resource — how many actions it
+   has does not decide this, what they are actions *on* does; one service per domain
+   concern; one view per screen.
 2. **Split by bounded context, not by product.** A product is not a module. Never put
    an entire system under a single namespace/module (e.g. `ProductNameModule`) — split
    into domain modules (Billing, Media, Publishing, Analytics, …).
-3. **File-size ceiling.** A file approaching **500 lines or ~15 public methods** is a
-   split-first blocker: stop adding to it and split it BEFORE any new feature lands in
-   it. Never create a new file already over the ceiling.
+3. **Split by job, not by length.** There is no line limit. A file whose public methods
+   fall into groups that share no services or models is two files wearing one name —
+   split it BEFORE any new feature lands in it, and never add a second unrelated job to
+   a file. Length only tells you to look; a long file doing one job is fine.
 4. **No cosmetic decomposition.** Stub files that delegate to a central hub/base class,
    or a hub that imports every controller/model/service, is still a god module. Logic
    must live in the split files.
 5. **Fix means fix.** When asked to fix existing code, do not create a parallel module,
    page, or service that wraps or routes around it. If the target file is too large to
    edit safely, STOP and say so — propose a split plan; do not build elsewhere.
-6. **Structural verification.** After each milestone, measure the result (file count,
-   largest file line count, public methods per class) against the approved layout and
+6. **Structural verification.** After each milestone, check the result (file count, and
+   whether any file now holds more than one job) against the approved layout and
    report deviations. A skeleton that only *names* every feature is not a milestone.
 
 ### HARD GATE — Verification Before Completion
@@ -171,7 +183,7 @@ notably `writing-plans`, `brainstorming`, `code-review-refactor`, `post-mortem`,
 
 ## Skill System
 
-Skills are stored under the `skills/` directory and grouped into 5 buckets. Each skill is its own subdirectory with its own `SKILL.md` file (e.g. `skills/<bucket>/<name>/SKILL.md`). `RULES.md` and `AGENTS.md` sit at the pack root (`v1.3/`), so each `SKILL.md` reaches this contract via `../../../RULES.md`.
+Skills are stored under the `skills/` directory and grouped into 6 buckets. Each skill is its own subdirectory with its own `SKILL.md` file (e.g. `skills/<bucket>/<name>/SKILL.md`). `RULES.md` and `AGENTS.md` sit at the pack root (`v1.3/`), so each `SKILL.md` reaches this contract via `../../../RULES.md`.
 
 Buckets:
 - **engineering/** — domain skills for code work
@@ -179,6 +191,7 @@ Buckets:
 - **communication/** — written artifacts for engineers, leadership, and external audiences
 - **project/** — whole-project assessment and mapping
 - **meta/** — pack self-evaluation
+- **design/** — visual direction, design systems, UI styling, and brand assets (imported from UI UX Pro Max)
 
 ### Available Skills
 
@@ -196,7 +209,8 @@ Buckets:
 | `remove-color-transition` | `skills/engineering/remove-color-transition/` | Remove frontend color transitions while preserving unrelated motion |
 | `remove-shadow-utilities` | `skills/engineering/remove-shadow-utilities/` | Remove frontend shadows while preserving rings, outlines, focus indicators, and layout |
 | `scrutinize` | `skills/engineering/scrutinize/` | Outsider-stance second opinion on a plan, PR, or design — questions intent, traces end-to-end, complements `code-review-refactor` |
-| `security-hardening` | `skills/engineering/security-hardening/` | Security review, vulnerability fixing, penetration testing |
+| `security-audit` | `skills/engineering/security-audit/` | Find vulnerabilities in existing code — source-first hunting, evidence gate, severity anchors, attack classes |
+| `security-hardening` | `skills/engineering/security-hardening/` | Make code secure — hardening, secure config, headers, OWASP checklists, fix patterns |
 | `shadcn-reinstall` | `skills/engineering/shadcn-reinstall/` | Safe shadcn/ui reset, reinstall, component restore, and related cleanup |
 | `testing-qa` | `skills/engineering/testing-qa/` | Tests, QA checklists, coverage, regression testing |
 | `brainstorming` | `skills/lifecycle/brainstorming/` | Before any new feature/build/behavior change — turn an idea into an approved design |
@@ -211,6 +225,13 @@ Buckets:
 | `project-sitemap` | `skills/project/project-sitemap/` | Codebase structure mapping, architecture overview, AI/developer onboarding |
 | `senior-fullstack-audit` | `skills/project/senior-fullstack-audit/` | Full project audit, health check, or codebase assessment |
 | `skill-benchmark` | `skills/meta/skill-benchmark/` | Behaviorally evaluate/benchmark this pack — trigger accuracy, gate/Rigid/safety adherence, with measured pass-rate + variance |
+| `ui-ux-pro-max` | `skills/design/ui-ux-pro-max/` | Visual direction for a new page/product or redesign — style, palette, typography, spacing, motion, charts, stack-specific UI guidance; generates and persists a design system (needs Python 3) |
+| `ui-styling` | `skills/design/ui-styling/` | Building UI with shadcn/ui + Tailwind — components, theming, dark mode, Tailwind config |
+| `design-system` | `skills/design/design-system/` | Design tokens (primitive → semantic → component), CSS variables, spacing/type scales, component specs |
+| `design` | `skills/design/design/` | Router for brand/marketing visuals — logo, corporate identity, icons, social images, banners, slides |
+| `brand` | `skills/design/brand/` | Brand voice, visual identity, messaging, brand compliance and style guides |
+| `banner-design` | `skills/design/banner-design/` | Banners for social, ads, website heroes, print |
+| `slides` | `skills/design/slides/` | Strategic HTML presentations with Chart.js and design tokens |
 
 ### Skill Selection Rules
 
@@ -221,6 +242,14 @@ Buckets:
 5. **Prefer the most specific skill** when a request exactly matches a narrow workflow. For example, use `remove-color-transition` for color fade removal, `remove-shadow-utilities` for shadow removal, and `shadcn-reinstall` for shadcn/ui reset or reinstall work.
 6. **Combine specific frontend skills with `frontend-ux-engineering`** when the change needs broader visual, responsive, accessibility, or browser verification beyond the narrow edit.
 7. **Treat `shadcn-reinstall` as high-risk** because it can delete, regenerate, or overwrite files. Confirmation gates from this file and that skill both apply.
+8. **Route UI work by phase, without waiting to be told:**
+   - New page, new product, redesign, or any "what should it look like" decision (style, color, font, layout pattern, motion) → `ui-ux-pro-max` first, then implement.
+   - Implementing in shadcn/ui + Tailwind → add `ui-styling`.
+   - Tokens, theming, or a design system shared across screens → add `design-system`.
+   - Fixing, reviewing, or verifying existing UI (layout bugs, states, accessibility, responsive, performance) → `frontend-ux-engineering`; consult `ui-ux-pro-max` only when the fix needs a visual decision.
+   - Logo, brand identity, banners, social images, or slides (not product UI) → `design`, which routes to `brand`, `banner-design`, `slides`, or `design-system`.
+   - A typical new screen uses `ui-ux-pro-max` → `ui-styling` or the project's own stack → `frontend-ux-engineering` for states and verification.
+9. **Split security work by goal:** finding vulnerabilities, "is this exploitable", or triaging a report → `security-audit`; making code secure (headers, config, OWASP checklists, fixes) → `security-hardening`. An audit that ends in fixes uses both, in that order.
 
 ### Skill Pack Runtime Contract
 

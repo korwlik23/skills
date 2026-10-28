@@ -17,6 +17,7 @@ task and combine with others when the work crosses domains.
 | [`remove-color-transition`](./remove-color-transition/SKILL.md) | Remove color transitions while preserving motion |
 | [`remove-shadow-utilities`](./remove-shadow-utilities/SKILL.md) | Remove shadows while preserving rings / outlines / focus |
 | [`scrutinize`](./scrutinize/SKILL.md) | Outsider-stance second opinion — pairs with `code-review-refactor` |
-| [`security-hardening`](./security-hardening/SKILL.md) | Security review, vulnerability fixing |
+| [`security-audit`](./security-audit/SKILL.md) | Find vulnerabilities in existing code — evidence gate, severity anchors, attack classes |
+| [`security-hardening`](./security-hardening/SKILL.md) | Make code secure — checklists, headers, config, fix patterns |
 | [`shadcn-reinstall`](./shadcn-reinstall/SKILL.md) | Safe shadcn/ui reset and reinstall |
 | [`testing-qa`](./testing-qa/SKILL.md) | Tests, QA checklists, coverage, regression |
