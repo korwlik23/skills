@@ -394,6 +394,13 @@ git checkout correct-branch
 git stash pop               # Apply changes on correct branch
 ```
 
+## Branch & Worktree Lifecycle (user default)
+
+Follow RULES.md → *HARD GATE — Branch & Worktree Lifecycle*: avoid extra branches/worktrees
+for small work; when a branch is done, merge it into the default branch locally and remove
+the branch (`git branch -d`) and worktree (`git worktree remove`, no `--force`) without
+asking, unless a stop condition applies. See `finishing-a-development-branch`.
+
 ## L5 Acceptance Gates
 
 - Repository state is inspected before changing branches, history, tags, remotes, or working tree contents.
@@ -401,6 +408,7 @@ git stash pop               # Apply changes on correct branch
 - Shared branches are protected from force pushes and direct risky changes.
 - PR/release guidance includes validation status, review ownership, and rollback/revert strategy.
 - Final summaries distinguish committed, staged, unstaged, untracked, and unpushed work.
+- No finished branch or worktree is left behind silently; `git branch` and `git worktree list` are shown.
 
 ## Output Format
 

@@ -142,6 +142,25 @@ observed evidence: a test you watched pass, real command output, a behavior repr
 then re-checked. If you could not verify, say so explicitly and state what is unverified.
 Never fabricate results, benchmarks, or validation claims.
 
+### HARD GATE — Branch & Worktree Lifecycle
+
+The user cannot keep track of many parallel branches/worktrees. Leftover ones are a bug.
+
+1. **Avoid by default.** Work on the current branch for small/medium tasks. Create a
+   branch or worktree only when the task is risky or large, or the user asks — and never
+   more than one extra per task.
+2. **When done, finish it without asking** (standing user instruction — this replaces the
+   merge / PR / keep / discard question): verify → commit → merge into `main` (or the
+   default branch) locally → re-verify on `main` → `git worktree remove <path>` (no
+   `--force`) + `git worktree prune` → `git branch -d <branch>` (never `-D`).
+3. **Stop and ask instead** if verification fails, the merge conflicts, `main` has
+   uncommitted changes, the branch is shared with others, or the user asked for a PR or to
+   keep it. Name the leftover branch/worktree — never leave it silently.
+4. **Do not push** unless the user asks. Local merge only.
+5. The final report shows `git branch` and `git worktree list`.
+
+Details: `finishing-a-development-branch`.
+
 ### Red Flags — STOP, You Are Rationalizing
 
 This table is the **canonical** Red Flags list. Some Rigid skills carry their own

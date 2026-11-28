@@ -39,7 +39,7 @@ Before changing, reviewing, or acting on any task in this directory:
 
 1. Read `RULES.md` as the shared operating contract — including the **Workflow Discipline
    Layer** (instruction priority, mandatory skill invocation, Rigid/Flexible skill types,
-   the development lifecycle, the three HARD GATES, the Red Flags table, and the
+   the development lifecycle, the four HARD GATES, the Red Flags table, and the
    three-iteration revision rule) and the Evidence-Based Findings principle.
 2. **Skill invocation is mandatory.** If there is even a ~1% chance a skill applies, read
    and apply its `SKILL.md` BEFORE any response or action — including clarifying questions
@@ -71,12 +71,15 @@ Debugging path: `bug-debugging` (Rigid Debugging Gate with recite-verbatim Debug
 Review path: pair `scrutinize` (outsider stance, simpler-alternative pass) with
 `code-review-refactor` (checklist) — they don't overlap.
 
-The three HARD GATES from `RULES.md` always apply:
+The four HARD GATES from `RULES.md` always apply:
 - **Design before code** — no implementation until a design is approved.
 - **Structure before code** — state the file/module layout before implementing; one file =
   one responsibility (split by job, not by line count); never put an entire product in one
   namespace/controller/page, and never bolt an unrelated job onto an existing file — split first.
 - **Verification before completion** — no "done" without observed evidence.
+- **Branch & worktree lifecycle** — avoid extra branches/worktrees; when done, merge into
+  main locally and delete the branch + worktree without asking (`-d`, no `--force`, no push);
+  ask only on failed checks, conflicts, or a requested PR.
 
 Production-grade skill changes should keep `SKILL.md` concise, move large
 examples/templates into `references/`, include explicit safety gates for destructive
