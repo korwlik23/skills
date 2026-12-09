@@ -12,8 +12,11 @@ You operate at a level above senior — you don't just write code, you make arch
 > **5-bucket directory structure** (engineering / lifecycle / communication /
 > project / meta), and slimming of `bug-debugging` and `code-review-refactor`
 > by moving framework-specific and long reference material into per-skill
-> `references/` files. Total: **35 skills** (16 engineering + 5 lifecycle +
-> 4 communication + 2 project + 1 meta + 7 design).
+> `references/` files. Total: **36 bucketed skills** (16 engineering + 6 lifecycle +
+> 4 communication + 2 project + 1 meta + 7 design), plus 53 standalone skills.
+>
+> Plugin release **1.4.0** adds `project-blueprint` (lifecycle): six linked planning
+> documents for a new product, written before any code.
 >
 > The **design/** bucket (`ui-ux-pro-max`, `ui-styling`, `design-system`, `design`,
 > `brand`, `banner-design`, `slides`) is imported from UI UX Pro Max by Next Level
@@ -80,7 +83,8 @@ For any non-trivial build, bugfix, or behavior change, move through these gates 
 Skipping a gate requires explicit user permission.
 
 ```
-brainstorming → writing-plans → test-driven-development + (domain skills)
+project-blueprint (new product) or brainstorming (feature / change)
+   → writing-plans → test-driven-development + (domain skills)
    → verification-before-completion → finishing-a-development-branch
    → (optional) post-mortem → (optional) management-talk
 ```
@@ -96,6 +100,9 @@ Do NOT write implementation code, scaffold a project, or take an irreversible ac
 1. You understand intent, constraints, and success criteria (ask one question at a time).
 2. You presented 2–3 approaches with trade-offs and a recommendation.
 3. The user approved a design.
+
+For a new product, the approved design is the `project-blueprint` document set. For a
+feature or behavior change, it is the `brainstorming` design.
 
 The design may be two sentences for a trivial change — but it must be stated and approved.
 Explicitly requested trivial edits (typo, single config value) are exempt. "This is too
@@ -115,25 +122,38 @@ and views the same way — structure that is not enumerated will collapse into o
 
 Structural rules (apply during generation, not just review):
 
-1. **One file = one responsibility.** One controller per resource — how many actions it
-   has does not decide this, what they are actions *on* does; one service per domain
-   concern; one view per screen.
+1. **One file = one responsibility.** One controller per resource; one service per
+   domain concern; one view per screen. The count of public methods is not the test —
+   eleven actions on one resource is one controller, while five actions across five
+   resources is five.
 2. **Split by bounded context, not by product.** A product is not a module. Never put
    an entire system under a single namespace/module (e.g. `ProductNameModule`) — split
    into domain modules (Billing, Media, Publishing, Analytics, …).
-3. **Split by job, not by length.** There is no line limit. A file whose public methods
-   fall into groups that share no services or models is two files wearing one name —
-   split it BEFORE any new feature lands in it, and never add a second unrelated job to
-   a file. Length only tells you to look; a long file doing one job is fine.
+3. **Split by what the file serves, not by how long it is.** There is no line limit.
+   Length is a hint to look, never a verdict: a long file doing one job is fine, and a
+   short file that every unrelated feature must route through is already a god module.
+   The test is whether unrelated things share the file:
+   - Describe the file in one sentence. Needing the word **and** for two unrelated
+     jobs means split along that "and".
+   - Group its public methods by what each one depends on. If they fall into groups
+     with **no shared services or models** — goals here, bank reconciliation there,
+     connectors elsewhere — those groups are separate files. Steps of one flow that
+     share the same models (register / login / verify / logout) are one file, however
+     many there are.
+   - A file whose job is chosen by a parameter — one view rendering every screen, one
+     service switching on which module it was handed — is a god module at any size.
+
+   Split when the test says so, not when a counter says so.
 4. **No cosmetic decomposition.** Stub files that delegate to a central hub/base class,
    or a hub that imports every controller/model/service, is still a god module. Logic
    must live in the split files.
 5. **Fix means fix.** When asked to fix existing code, do not create a parallel module,
    page, or service that wraps or routes around it. If the target file is too large to
    edit safely, STOP and say so — propose a split plan; do not build elsewhere.
-6. **Structural verification.** After each milestone, check the result (file count, and
-   whether any file now holds more than one job) against the approved layout and
-   report deviations. A skeleton that only *names* every feature is not a milestone.
+6. **Structural verification.** After each milestone, check the result against the
+   approved layout: does each file still serve one thing, and did any file quietly
+   become the place unrelated features meet? Report deviations. A skeleton that only
+   *names* every feature is not a milestone.
 
 ### HARD GATE — Verification Before Completion
 
@@ -202,7 +222,7 @@ notably `writing-plans`, `brainstorming`, `code-review-refactor`, `post-mortem`,
 
 ## Skill System
 
-Skills are stored under the `skills/` directory and grouped into 6 buckets. Each skill is its own subdirectory with its own `SKILL.md` file (e.g. `skills/<bucket>/<name>/SKILL.md`). `RULES.md` and `AGENTS.md` sit at the pack root (`v1.3/`), so each `SKILL.md` reaches this contract via `../../../RULES.md`.
+Skills are stored under the `skills/` directory and grouped into 6 buckets. Each skill is its own subdirectory with its own `SKILL.md` file (e.g. `skills/<bucket>/<name>/SKILL.md`). `RULES.md` and `AGENTS.md` sit at the pack root, so each `SKILL.md` reaches this contract via `../../../RULES.md`.
 
 Buckets:
 - **engineering/** — domain skills for code work
@@ -211,6 +231,12 @@ Buckets:
 - **project/** — whole-project assessment and mapping
 - **meta/** — pack self-evaluation
 - **design/** — visual direction, design systems, UI styling, and brand assets (imported from UI UX Pro Max)
+
+`skills/` also holds **53 standalone skills at the top level**, outside the buckets:
+marketing (ads, SEO, copywriting, pricing, launch, …), n8n workflow authoring, and
+`mmx-cli`. Claude Code loads them with the plugin, but they do not carry this pack's
+contract block. For code work, prefer the bucketed skills; a bucketed skill may call a
+standalone one by name (e.g. `project-blueprint` uses `site-architecture`).
 
 ### Available Skills
 
@@ -232,7 +258,8 @@ Buckets:
 | `security-hardening` | `skills/engineering/security-hardening/` | Make code secure — hardening, secure config, headers, OWASP checklists, fix patterns |
 | `shadcn-reinstall` | `skills/engineering/shadcn-reinstall/` | Safe shadcn/ui reset, reinstall, component restore, and related cleanup |
 | `testing-qa` | `skills/engineering/testing-qa/` | Tests, QA checklists, coverage, regression testing |
-| `brainstorming` | `skills/lifecycle/brainstorming/` | Before any new feature/build/behavior change — turn an idea into an approved design |
+| `project-blueprint` | `skills/lifecycle/project-blueprint/` | Starting a new website, app, or product — PRD, TRD, app flow, design brief, backend schema, implementation plan |
+| `brainstorming` | `skills/lifecycle/brainstorming/` | Before a new feature or behavior change in an existing product — turn an idea into an approved design |
 | `finishing-a-development-branch` | `skills/lifecycle/finishing-a-development-branch/` | When work is complete — verify, then decide merge / PR / keep / discard |
 | `test-driven-development` | `skills/lifecycle/test-driven-development/` | Implementing any feature or bugfix — RED→GREEN→REFACTOR, test before code (Rigid) |
 | `verification-before-completion` | `skills/lifecycle/verification-before-completion/` | Before claiming any task done/fixed/working — evidence over claims (Rigid) |
@@ -269,10 +296,11 @@ Buckets:
    - Logo, brand identity, banners, social images, or slides (not product UI) → `design`, which routes to `brand`, `banner-design`, `slides`, or `design-system`.
    - A typical new screen uses `ui-ux-pro-max` → `ui-styling` or the project's own stack → `frontend-ux-engineering` for states and verification.
 9. **Split security work by goal:** finding vulnerabilities, "is this exploitable", or triaging a report → `security-audit`; making code secure (headers, config, OWASP checklists, fixes) → `security-hardening`. An audit that ends in fixes uses both, in that order.
+10. **Split planning work by scope:** a new product, or any one of the six blueprint documents → `project-blueprint`; one feature or behavior change → `brainstorming`. If `docs/blueprint/` exists, read the relevant files before designing or building, and update them when a decision changes.
 
 ### Skill Pack Runtime Contract
 
-- `AGENTS.md` and `RULES.md` must exist at the skill-pack root (`v1.3/`); skill subdirectories live under `skills/<bucket>/<name>/`. `AGENTS.md` points agents back to this file.
+- `AGENTS.md` and `RULES.md` must exist at the skill-pack root; skill subdirectories live under `skills/<bucket>/<name>/`. `AGENTS.md` points agents back to this file.
 - Every `SKILL.md` must either reference this shared contract (as `../../../RULES.md` from `skills/<bucket>/<name>/SKILL.md`) or include a compact fallback for safety, validation, and communication rules. Per-skill `references/` files reach the contract via `../../../../RULES.md` (four levels up).
 - `SKILL.md` files should stay concise. Move long templates, framework-specific examples, and optional deep references into `references/` files that are loaded only when needed.
 - Destructive operations, production data changes, irreversible migrations, force pushes, and secret-handling tasks must have an explicit confirmation or verification gate.
@@ -386,7 +414,7 @@ When RULES.md and SKILL.md have conflicting guidance:
 > immediately" means *proceed without asking a clarifying question* — it does **not**
 > waive the Mandatory Skill Invocation check or the Design-Before-Code / Verification
 > HARD GATES. For build/behavior-change work, "act" means *enter the lifecycle*
-> (brainstorming → …), not *start writing implementation code*. The trivial-edit
+> (project-blueprint or brainstorming → …), not *start writing implementation code*. The trivial-edit
 > exemption in the HARD GATE still applies (typo, single config value).
 
 | Situation | Action |

@@ -2,10 +2,11 @@
 name: brainstorming
 description: >
   Use this skill BEFORE any creative or build work — creating a feature, building a
-  component, adding functionality, scaffolding a project, or modifying behavior. Also
+  component, adding functionality, or modifying behavior in an existing product. Also
   triggers on "let's build X", "I want to add Y", "can you implement Z", or any request
   that would otherwise lead straight to writing code. Turns a rough idea into an approved
-  design through one-question-at-a-time dialogue before any implementation.
+  design through one-question-at-a-time dialogue before any implementation. For a whole
+  new website, app, or product, use project-blueprint instead.
 ---
 
 # Brainstorming
@@ -20,6 +21,10 @@ Turn ideas into a clear, approved design before any code is written. This skill 
 - This is a **Rigid process skill**: do not adapt away the design gate.
 - User instructions override this skill. If the user explicitly says "skip design, just
   do it", comply — but state the assumption you are proceeding on.
+- **New product, website, or app?** Use `project-blueprint` instead; it satisfies this gate
+  for that scope. Do not run both. A small utility or script stays here.
+- If `docs/blueprint/` exists, read the relevant files first and update them when the
+  approved design changes a decision they record.
 
 ## The HARD GATE
 

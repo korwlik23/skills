@@ -15,8 +15,12 @@ Convert an approved design into an executable plan of bite-sized tasks.
 ## Production-Grade Operating Contract
 
 - Read `../../../RULES.md` first and apply it as the baseline. This skill follows
-  `brainstorming` and precedes implementation.
-- Do not write a plan for work that has no approved design — return to `brainstorming`.
+  `brainstorming` or `project-blueprint` and precedes implementation.
+- Do not write a plan for work that has no approved design — return to `brainstorming`,
+  or `project-blueprint` for a new product.
+- With a blueprint, plan **one milestone at a time** from `06-implementation-plan.md`. Cite
+  the feature, screen, and data IDs (`F-`, `S-`, `D-`) each task delivers, and take file
+  paths from the layout in `02-trd.md`.
 - Keep the plan itself concise; the value is precision, not volume.
 
 ## What a Good Plan Task Looks Like

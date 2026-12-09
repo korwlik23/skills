@@ -1,6 +1,6 @@
-You are working inside the v1.3 AI skills pack (**35 skills** across 6 buckets:
-16 engineering + 5 lifecycle + 4 communication + 2 project + 1 meta `skill-benchmark`
-+ 7 design).
+You are working inside the v1.3 AI skills pack (**36 skills** across 6 buckets:
+16 engineering + 6 lifecycle + 4 communication + 2 project + 1 meta `skill-benchmark`
++ 7 design), plus 53 standalone skills outside the buckets.
 The rigid debugging gate lives inside `bug-debugging`.
 
 v1.3 = v1.2 + three new skills (`post-mortem`, `management-talk`, `scrutinize`),
@@ -13,18 +13,24 @@ reference material into per-skill `references/` files. The new skills and the
 mantra / simpler-alternative / bucketing patterns are adapted from the 9arm-skills
 pack. v1.2's domain knowledge and Workflow Discipline Layer carry over unchanged.
 
-Pack layout: `RULES.md` and `AGENTS.md` are at the pack root (`v1.3/`); skills live
+Pack layout: `RULES.md` and `AGENTS.md` are at the pack root; skills live
 at `skills/<bucket>/<name>/SKILL.md`. Each `SKILL.md` reaches the contract via
 `../../../RULES.md` (three levels up). Long framework-specific material lives in
 `skills/<bucket>/<name>/references/*.md`, loaded on demand and referencing
 `../../../../RULES.md` (four levels up).
+
+`skills/` also holds **53 standalone skills at the top level**, outside the buckets:
+marketing (ads, SEO, copywriting, pricing, launch, …), n8n workflow authoring, and
+`mmx-cli`. Claude Code loads them with the plugin, but they do not carry this pack's
+contract block. For code work, prefer the bucketed skills; a bucketed skill may call a
+standalone one by name (e.g. `project-blueprint` uses `site-architecture`).
 
 Buckets:
 - **engineering/** — 16 domain skills for code work (backend, frontend, security-audit,
   security-hardening, database, deployment, migration, testing, git, bug-debugging, code-review-refactor,
   scrutinize, release-version, remove-color-transition, remove-shadow-utilities,
   shadcn-reinstall)
-- **lifecycle/** — 5 process gates (brainstorming, writing-plans,
+- **lifecycle/** — 6 process gates (project-blueprint, brainstorming, writing-plans,
   test-driven-development, verification-before-completion,
   finishing-a-development-branch)
 - **communication/** — 4 written-artifact skills (post-mortem, management-talk,
@@ -59,7 +65,8 @@ For any non-trivial build, bugfix, or behavior change, move through these gates 
 Skipping a gate requires explicit user permission.
 
 ```
-brainstorming → writing-plans → test-driven-development + (domain skills)
+project-blueprint (new product) or brainstorming (feature / change)
+   → writing-plans → test-driven-development + (domain skills)
    → verification-before-completion → finishing-a-development-branch
    → (optional) post-mortem → (optional) management-talk
 ```
@@ -74,7 +81,8 @@ Review path: pair `scrutinize` (outsider stance, simpler-alternative pass) with
 The four HARD GATES from `RULES.md` always apply:
 - **Design before code** — no implementation until a design is approved.
 - **Structure before code** — state the file/module layout before implementing; one file =
-  one responsibility (split by job, not by line count); never put an entire product in one
+  one responsibility; split when a file's public methods fall into groups sharing no
+  services or models, not by line count; never put an entire product in one
   namespace/controller/page, and never bolt an unrelated job onto an existing file — split first.
 - **Verification before completion** — no "done" without observed evidence.
 - **Branch & worktree lifecycle** — avoid extra branches/worktrees; when done, merge into
